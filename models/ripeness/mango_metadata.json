@@ -1,0 +1,16 @@
+{
+  "fruit": "mango",
+  "architecture": "MobileNetV3Small",
+  "input_size": [
+    224,
+    224
+  ],
+  "n_classes": 4,
+  "class_names": [
+    "early_fruit",
+    "mature",
+    "premature",
+    "ripe"
+  ],
+  "best_val_accuracy": 0.949999988079071
+}

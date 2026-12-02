@@ -1,0 +1,16 @@
+{
+  "fruit": "banana",
+  "architecture": "MobileNetV3Small",
+  "input_size": [
+    224,
+    224
+  ],
+  "n_classes": 4,
+  "class_names": [
+    "green",
+    "overripe",
+    "ripe",
+    "semi_ripe"
+  ],
+  "best_val_accuracy": 0.875
+}

@@ -1,0 +1,29 @@
+{
+  "architecture": "MobileNetV3Small",
+  "input_size": [
+    224,
+    224
+  ],
+  "input_range": [
+    0,
+    255
+  ],
+  "n_classes": 12,
+  "class_names": [
+    "apple",
+    "banana",
+    "carrot",
+    "cucumber",
+    "lemon",
+    "mango",
+    "orange",
+    "papaya",
+    "potato",
+    "strawberry",
+    "tomato",
+    "watermelon"
+  ],
+  "phase1_best_val_accuracy": 0.7041666507720947,
+  "phase2_best_val_accuracy": 0.7083333134651184,
+  "training_data": "C:\\Users\\manas\\Downloads\\files\\BTP\\freshscan-ai\\data\\quick_train"
+}

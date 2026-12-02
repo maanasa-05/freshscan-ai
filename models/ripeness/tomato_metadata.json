@@ -1,0 +1,15 @@
+{
+  "fruit": "tomato",
+  "architecture": "MobileNetV3Small",
+  "input_size": [
+    224,
+    224
+  ],
+  "n_classes": 3,
+  "class_names": [
+    "ripe",
+    "turning",
+    "unripe"
+  ],
+  "best_val_accuracy": 1.0
+}

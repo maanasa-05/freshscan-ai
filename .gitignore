@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environment
+.venv/
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+.env.local
+.env.production
+
+# Data (large files)
+data/raw/
+data/interim/
+data/processed/
+data/quick_train/
+data/ripeness_train/
+data/manifests/*.csv
+
+# Models (keep trained .keras models; ignore other heavy formats)
+# models/**/*.keras
+models/**/*.h5
+models/**/*.tflite
+models/**/*.onnx
+
+# Results (keep generated evaluation plots)
+# results/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+*.log
+
+# Temporary
+*.tmp
+*.bak
+.pytest_cache/
+test_crop_*.jpg
+temp_*.jpg

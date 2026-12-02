@@ -1,0 +1,103 @@
+# FreshScan AI — Master Configuration
+# All settings are centralized here and loaded by all components.
+
+# ─── Reproducibility ─────────────────────────────────────
+seed: 42
+
+# ─── Image Settings ──────────────────────────────────────
+image:
+  width: 224
+  height: 224
+  channels: 3
+  max_upload_mb: 10
+  supported_formats:
+    - .jpg
+    - .jpeg
+    - .png
+    - .webp
+
+# ─── Training Settings ───────────────────────────────────
+training:
+  batch_size: 32
+  classifier_epochs: 25
+  ripeness_epochs: 30
+  
+  # Phase 1: Frozen backbone
+  frozen:
+    epochs: 10
+    learning_rate: 0.001
+  
+  # Phase 2: Fine-tuning
+  finetune:
+    epochs: 25
+    learning_rate: 0.00001
+    unfreeze_from: -20  # Unfreeze last 20 layers
+  
+  # Augmentation
+  augmentation:
+    horizontal_flip: true
+    rotation_range: 0.042  # ~15 degrees in radians/pi
+    zoom_range: 0.15
+    translation_range: 0.1
+    brightness_range: 0.2
+    contrast_range: 0.2
+
+  # Callbacks
+  early_stopping:
+    patience: 7
+    min_delta: 0.001
+    monitor: val_loss
+  
+  reduce_lr:
+    patience: 3
+    factor: 0.5
+    min_lr: 0.0000001
+
+# ─── Classification ──────────────────────────────────────
+classification:
+  confidence_threshold: 0.15
+  model_path: models/classification/classifier.keras
+  metadata_path: models/classification/classifier_metadata.json
+
+inference:
+  confidence_threshold: 0.15
+
+# ─── Data Paths ──────────────────────────────────────────
+data:
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+  manifests_dir: data/manifests
+
+# ─── Results ─────────────────────────────────────────────
+results:
+  base_dir: results
+  experiments_dir: results/experiments
+  classification_dir: results/classification
+  calibration_dir: results/calibration
+  data_validation_dir: results/data_validation
+
+# ─── Train/Val/Test Split ────────────────────────────────
+split:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+
+# ─── API Settings ────────────────────────────────────────
+api:
+  host: "0.0.0.0"
+  port: 8000
+  cors_origins:
+    - "http://localhost:5173"
+    - "http://127.0.0.1:5173"
+  max_upload_mb: 10
+
+# ─── Model Architecture ─────────────────────────────────
+model:
+  backbone: EfficientNetV2B0
+  input_shape: [224, 224, 3]
+  weights: imagenet
+  include_top: false
+  include_preprocessing: true  # CRITICAL: expects [0,255] input
+  dropout_rate: 0.3
+  pooling: avg

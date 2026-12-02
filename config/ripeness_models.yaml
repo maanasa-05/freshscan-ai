@@ -1,0 +1,73 @@
+banana:
+  confidence_threshold: 0.65
+  dataset:
+    name: BananaImageBD
+    processed_dir: data/processed/ripeness/banana
+    raw_dir: data/raw/banana_ripeness
+    source: https://data.mendeley.com/datasets/ptfscwtnyz/2
+  display_labels:
+    green: Unripe (Green)
+    overripe: Overripe
+    ripe: Ripe
+    semi_ripe: Ripening
+  enabled: true
+  labels:
+  - green
+  - semi_ripe
+  - ripe
+  - overripe
+  metadata_path: models/ripeness/banana_metadata.json
+  model_path: models/ripeness/banana.keras
+mango:
+  confidence_threshold: 0.65
+  dataset:
+    name: Mango Growth Stages
+    processed_dir: data/processed/ripeness/mango
+    raw_dir: data/raw/mango_ripeness
+    source: https://data.mendeley.com/datasets/5snwpzdtzs/1
+  display_labels:
+    early_fruit: Early Development
+    mature: Mature
+    premature: Developing
+    ripe: Ripe
+  enabled: true
+  labels:
+  - early_fruit
+  - premature
+  - mature
+  - ripe
+  metadata_path: models/ripeness/mango_metadata.json
+  model_path: models/ripeness/mango.keras
+stages:
+  banana:
+  - green
+  - overripe
+  - ripe
+  - semi_ripe
+  mango:
+  - early_fruit
+  - mature
+  - premature
+  - ripe
+  tomato:
+  - ripe
+  - turning
+  - unripe
+tomato:
+  confidence_threshold: 0.65
+  dataset:
+    name: Tomato Maturity Detection
+    processed_dir: data/processed/ripeness/tomato
+    raw_dir: data/raw/tomato_ripeness
+    source: https://data.mendeley.com/datasets/s42kpg8h37/1
+  display_labels:
+    ripe: Ripe
+    turning: Turning
+    unripe: Unripe (Green)
+  enabled: true
+  labels:
+  - unripe
+  - turning
+  - ripe
+  metadata_path: models/ripeness/tomato_metadata.json
+  model_path: models/ripeness/tomato.keras
